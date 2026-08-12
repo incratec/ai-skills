@@ -7,7 +7,8 @@ Public Agent Skills and Claude plugins from incratec, built on the open
 
 | Skill | What it does |
 |---|---|
-| [post-session-advisor](./post-session-advisor) | Audits a finished chat session and turns what happened into one reviewable skill improvement proposal, plus a session cost report. |
+| [chat-skill-review](./chat-skill-review) | Audits a finished chat session and turns what happened into reviewable skill improvement proposals, plus an exact session cost report and a self-review. Replaces post-session-advisor. |
+| [post-session-advisor](./post-session-advisor) | Deprecated - superseded by chat-skill-review. Still installable and functional; not recommended for new installs. |
 
 ## Install
 
@@ -15,12 +16,12 @@ Public Agent Skills and Claude plugins from incratec, built on the open
 
 ```
 /plugin marketplace add incratec/ai-skills
-/plugin install post-session-advisor@incratec
+/plugin install chat-skill-review@incratec
 ```
 
 **As a plain Agent Skill, on any compatible runtime:**
 
-Copy the relevant skill folder (for example `post-session-advisor/`) into wherever your
+Copy the relevant skill folder (for example `chat-skill-review/`) into wherever your
 agent looks for skills. See the skill's own `README.md` for exact paths.
 
 ## License

@@ -1,0 +1,11 @@
+{
+  "name": "chat-skill-review",
+  "description": "Audits a finished chat session and turns what happened into reviewable skill improvement proposals, plus an exact session cost report and a self-review with one concrete tip.",
+  "version": "0.1.0",
+  "author": {
+    "name": "incratec GmbH",
+    "url": "https://incratec.com"
+  },
+  "homepage": "https://github.com/incratec/ai-skills/tree/main/chat-skill-review",
+  "repository": "https://github.com/incratec/ai-skills"
+}

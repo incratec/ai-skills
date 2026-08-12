@@ -1,5 +1,8 @@
 # post-session-advisor
 
+> **Deprecated.** Superseded by [`chat-skill-review`](../chat-skill-review). This skill
+> keeps working for existing installs; new installs should use `chat-skill-review` instead.
+
 An Agent Skill that audits a finished chat session and turns what actually happened into
 one reviewable improvement proposal. It never edits or commits anything.
 

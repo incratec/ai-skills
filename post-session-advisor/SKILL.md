@@ -9,6 +9,13 @@ metadata:
 
 # Post-Session Advisor
 
+> **Deprecated.** Superseded by
+> [`chat-skill-review`](../chat-skill-review), which fixes the cost report
+> below (it no longer assumes token counts are unavailable), adds an explicit
+> self-review tip, and can report more than one independent finding per run.
+> This skill keeps working for existing installs and receives no further
+> features.
+
 Turn one finished session into one reviewable proposal. Not a monitor, not a linter,
 not a committer. A single manual pass at the end of a session that answers: did the
 tooling serve this work, and if not, what precisely should change.
