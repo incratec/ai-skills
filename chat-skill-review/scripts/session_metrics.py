@@ -188,10 +188,24 @@ def optimization_hint(tokens, tool_call_total):
 
 
 def load_pricing(path):
-    if path and os.path.exists(path):
+    if not path:
+        return DEFAULT_PRICING
+    if not os.path.exists(path):
+        print(json.dumps({
+            "error": "pricing file not found",
+            "path": path,
+        }))
+        sys.exit(1)
+    try:
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
-    return DEFAULT_PRICING
+    except (OSError, json.JSONDecodeError) as exc:
+        print(json.dumps({
+            "error": "could not read pricing file",
+            "path": path,
+            "detail": str(exc),
+        }))
+        sys.exit(1)
 
 
 def main():
@@ -199,7 +213,10 @@ def main():
     ap.add_argument("--session-id")
     ap.add_argument("--pricing", help="path to a custom pricing.json")
     ap.add_argument("--fx", type=float, default=None, help="USD-to-local-currency rate")
-    ap.add_argument("--currency", default="USD")
+    ap.add_argument("--currency", default="USD",
+                     help="ISO code to label the report with; has no effect on the "
+                          "figures themselves unless --fx is also given, since pricing "
+                          "is USD-per-token")
     ap.add_argument("--extra-glob", action="append", default=[],
                      help="extra JSONL glob pattern (repeatable)")
     ap.add_argument("--list", action="store_true")
@@ -239,6 +256,20 @@ def main():
     fx = args.fx
     total_usd = result["cost"]["total_usd"] + subagent_total_usd
 
+    # Pricing above is USD-per-token, so main_session_usd/subagents_usd/total_usd
+    # are always USD. Only total_local, once an --fx rate is applied, is in
+    # args.currency - labelling the USD fields with a non-USD currency code
+    # without a conversion would silently mislabel the numbers.
+    report_currency = args.currency
+    if fx is None and args.currency.upper() != "USD":
+        print(
+            f"warning: --currency {args.currency} requested without --fx, "
+            "so there is nothing to convert; reporting in USD instead of "
+            "mislabeling the USD figures",
+            file=sys.stderr,
+        )
+        report_currency = "USD"
+
     output = {
         "session_id": args.session_id,
         "jsonl_path": jsonl_path,
@@ -253,7 +284,7 @@ def main():
             "main_session_usd": round(result["cost"]["total_usd"], 4),
             "subagents_usd": round(subagent_total_usd, 4),
             "total_usd": round(total_usd, 4),
-            "currency": args.currency,
+            "currency": report_currency,
             "total_local": round(total_usd * fx, 4) if fx else None,
             "fx_rate_used": fx,
             "cost_scope": "session",

@@ -23,6 +23,7 @@ Design principles:
   silent double-submit).
 """
 import html as _html
+import json as _json
 import uuid as _uuid
 
 ACCENT = "#3266ad"
@@ -40,6 +41,22 @@ _ROLES = {
 
 def esc(text):
     return _html.escape(str(text)) if text is not None else ""
+
+
+def _js_string_literal(value):
+    """Return a JS string literal for `value`, safe to embed in a double-quoted
+    HTML attribute such as onclick="...".
+
+    A browser decodes HTML entities in an attribute value *before* handing the
+    result to the JS parser. So replacing a single quote with `&#39;` does not
+    protect a single-quoted JS literal: the entity decodes back to `'` first,
+    which still closes the string early (or, for a crafted prompt, injects
+    arbitrary JS). `json.dumps` produces a correctly escaped, double-quoted JS
+    string literal; HTML-escaping *that* protects its embedding in the
+    surrounding double-quoted attribute, and the browser's entity-decode step
+    yields back exactly the JSON literal intended, not raw user input.
+    """
+    return esc(_json.dumps(value))
 
 
 def icon(name, size=16):
@@ -117,10 +134,10 @@ def _action_button(scope, label, prompt, icon_name, primary=True):
     """Sends the prompt via sendPrompt() and then visibly disables itself -
     prevents a silent double-send on a double click."""
     cls = f"{scope}-btn-primary" if primary else f"{scope}-btn-secondary"
-    safe_prompt = esc(prompt).replace("'", "&#39;")
+    safe_prompt = _js_string_literal(prompt)
     return (f'<button type="button" onclick="this.disabled=true;'
             f"this.style.opacity='0.55';this.style.cursor='default';"
-            f"sendPrompt('{safe_prompt}')\" "
+            f'sendPrompt({safe_prompt})" '
             f'class="{cls}" style="flex:1;padding:10px;border:1px solid;'
             f'border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;'
             f'font-family:inherit">{icon(icon_name, 15)} {esc(label)}</button>')

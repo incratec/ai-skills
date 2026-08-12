@@ -296,7 +296,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         report = {"findings": findings, "count": len(findings)}
-        print(json.dumps(report, indent=2, ensure_ascii=False), file=sys.stderr)
+        # Stdout, so `cat draft.md | leak_scan.py --json` pipes cleanly, as the
+        # usage example above promises. The one exception: if --redact is also
+        # set without --output, the redacted text already went to stdout, so
+        # the report goes to stderr instead rather than being interleaved
+        # with it on the same stream.
+        json_stream = sys.stderr if (args.redact and not args.output) else sys.stdout
+        print(json.dumps(report, indent=2, ensure_ascii=False), file=json_stream)
     elif not args.redact:
         if not findings:
             print("no mechanical findings")
