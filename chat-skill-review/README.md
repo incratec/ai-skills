@@ -7,9 +7,6 @@ edits or commits anything.
 Compatible with the open Agent Skills format ([agentskills.io](https://agentskills.io)),
 so it runs on any agent runtime that reads `SKILL.md`.
 
-This skill replaces [`post-session-advisor`](../post-session-advisor) - see
-[Relationship to post-session-advisor](#relationship-to-post-session-advisor) below.
-
 ## Why
 
 Sessions generate evidence about your tooling that nobody harvests. A skill fired on the
@@ -165,27 +162,6 @@ dependency on any particular vendor, and adding a different service is a config 
 The agent writing the report is usually the same agent that ran the session, so the
 assessment is self-reported and biased towards charitable readings of its own work. Every
 report carries a section stating this, plus what was unavailable during the run. Read it.
-
-## Relationship to post-session-advisor
-
-`chat-skill-review` replaces [`post-session-advisor`](../post-session-advisor) in this
-repository. Concretely, it fixes and extends three things:
-
-1. **Cost reporting actually works.** `post-session-advisor` assumed no runtime exposes
-   token counts and reported "not exposed by this runtime" as the default. Claude Code and
-   Claude Code-based runtimes (including Cowork) do write a per-session transcript with
-   token usage; `scripts/session_metrics.py` reads it, so the cost report shows a real,
-   exact figure whenever that file is present.
-2. **The user-facing tip is explicit.** The old "Suggestions" section aimed loosely at the
-   session; this version's Step 5 self-review always names one concrete thing the user
-   could do differently next time, and surfaces it as the first thing shown.
-3. **More than one independent finding can be reported.** The old skill capped output at
-   exactly one brief per run to avoid alert fatigue. That is still the default behaviour,
-   but a session that genuinely contains two unrelated defects now gets two small,
-   independently accept/declineable proposal cards instead of silently dropping one.
-
-Existing installs of `post-session-advisor` keep working unchanged - it is not deleted or
-broken. New installs should use `chat-skill-review` instead.
 
 ## License
 

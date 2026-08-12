@@ -5,7 +5,6 @@ compatibility: Runs on any agent runtime that can read its own session transcrip
 metadata:
   version: 0.1.0
   status: draft
-  supersedes: post-session-advisor
 ---
 
 # Chat Skill Review
@@ -336,12 +335,3 @@ self-assessment will trust it more than it deserves.
 Follow `output.language`. On `auto`, answer in the language the user is writing in,
 including every heading, category label and widget caption. For German output use real
 umlauts, use "ss" rather than the eszett, and use plain hyphens rather than long dashes.
-
-## Relationship to post-session-advisor
-
-This skill replaces `post-session-advisor` in this repository: the cost report now uses a
-working, tested extraction path instead of assuming none exists, the self-review makes the
-user-facing tip explicit and visible, findings can span more than one independent proposal
-card when the session genuinely contains more than one, and the output can render as a
-compact widget. Existing installs of `post-session-advisor` keep working unchanged; new
-installs should use this skill instead.

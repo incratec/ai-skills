@@ -14,15 +14,6 @@
       "author": {
         "name": "incratec GmbH"
       }
-    },
-    {
-      "name": "post-session-advisor",
-      "source": "./post-session-advisor",
-      "description": "Deprecated - superseded by chat-skill-review. Audits a finished chat session and turns what happened into one reviewable skill improvement proposal, plus a session cost report.",
-      "version": "0.1.1",
-      "author": {
-        "name": "incratec GmbH"
-      }
     }
   ]
 }

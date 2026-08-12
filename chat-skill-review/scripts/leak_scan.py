@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanical leak scan for post-session-advisor output.
+"""Mechanical leak scan for chat-skill-review output.
 
 Flags the categories a regular expression can actually recognise: absolute paths,
 email addresses, long identifiers, internal-looking hostnames, credential-shaped
