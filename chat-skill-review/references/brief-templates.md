@@ -16,7 +16,7 @@ For a skill that ran and had a specific, fixable defect.
 
 **Branch:** A (skill used, defect observed)
 **Evidence:** this session
-**Proposed by:** post-session-advisor
+**Proposed by:** chat-skill-review
 **Status:** proposal only, no changes made
 
 ## What happened

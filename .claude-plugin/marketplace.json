@@ -7,9 +7,9 @@
   "description": "Public AI skills and plugins from incratec.",
   "plugins": [
     {
-      "name": "post-session-advisor",
-      "source": "./post-session-advisor",
-      "description": "Audits a finished chat session and turns what happened into one reviewable skill improvement proposal, plus a session cost report.",
+      "name": "chat-skill-review",
+      "source": "./chat-skill-review",
+      "description": "Audits a finished chat session and turns what happened into reviewable skill improvement proposals, plus an exact session cost report and a self-review with one concrete tip.",
       "version": "0.1.0",
       "author": {
         "name": "incratec GmbH"

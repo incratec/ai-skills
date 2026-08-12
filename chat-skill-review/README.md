@@ -1,7 +1,8 @@
-# post-session-advisor
+# chat-skill-review
 
 An Agent Skill that audits a finished chat session and turns what actually happened into
-one reviewable improvement proposal. It never edits or commits anything.
+reviewable improvement proposals, an exact cost report, and a short self-review. It never
+edits or commits anything.
 
 Compatible with the open Agent Skills format ([agentskills.io](https://agentskills.io)),
 so it runs on any agent runtime that reads `SKILL.md`.
@@ -10,19 +11,21 @@ so it runs on any agent runtime that reads `SKILL.md`.
 
 Sessions generate evidence about your tooling that nobody harvests. A skill fired on the
 wrong nuance. A skill that should have fired did not. A workflow got typed out by hand for
-the fourth time. That evidence evaporates when the session closes.
+the fourth time. That evidence evaporates when the session closes, and along with it the
+one thing worth knowing most: what could the user have done differently to get a better
+result for less.
 
 The obvious fix is an always-on hook that watches every message. In practice that fills a
 queue with hundreds of candidates that nobody approves, because the bottleneck was never
 detection, it was human review capacity. So this skill runs once, manually, when you ask
-for it, and produces at most one proposal.
+for it.
 
-Most runs produce no proposal. That is the design working.
+Most runs produce no improvement proposal. That is the design working.
 
 ## What it does
 
-Run it at the end of a session. It evaluates three branches in order and stops at the first
-that fires:
+Run it at the end of a session. It looks for up to a few independent findings and produces
+one proposal card per finding:
 
 | Branch | Condition | Output |
 |---|---|---|
@@ -34,8 +37,13 @@ Branches B and C additionally require the pattern to appear across at least
 `evidence.repeat_threshold` sessions (default 2). With only the current session available,
 the finding is emitted marked as unconfirmed rather than presented as fact.
 
-Every run also produces a session cost report and up to three suggestions, whether or not a
-branch fired.
+Every run also produces, regardless of whether any branch fired:
+
+- An **exact session cost report** - real token counts and cost from the session's own
+  transcript file when the runtime exposes one, with a breakdown of which cost category
+  dominates and why. Never a guess, never rounded when a precise figure is available.
+- A **self-review**, including one concrete, specific tip for what the user could do
+  differently next time - this is usually the single most useful line in the report.
 
 ## Install
 
@@ -43,35 +51,38 @@ branch fired.
 
 ```
 /plugin marketplace add incratec/ai-skills
-/plugin install post-session-advisor@incratec
+/plugin install chat-skill-review@incratec
 ```
 
 **Any Agent Skills-compatible runtime, as a plain skill:**
 
-Copy the `post-session-advisor/` directory into wherever your agent looks for skills.
-Common locations:
+Copy the `chat-skill-review/` directory into wherever your agent looks for skills. Common
+locations:
 
 ```
-~/.claude/skills/post-session-advisor/      # user-level, CLI-style agents
-.claude/skills/post-session-advisor/        # project-level
+~/.claude/skills/chat-skill-review/      # user-level, CLI-style agents
+.claude/skills/chat-skill-review/        # project-level
 ```
 
 Other runtimes use their own path or an upload flow, for example Codex's skills directory
 or ChatGPT's file upload for a Project. Check your client's documentation for where skills
 live.
 
-No dependencies. `scripts/leak_scan.py` uses only the Python standard library and is
-optional: without a code execution tool, the skill performs the same checks manually.
+No required dependencies. `scripts/leak_scan.py` and `scripts/session_metrics.py` use only
+the Python standard library and are optional: without a code execution tool, the skill
+performs the privacy checks manually and reports cost as "not exposed by this runtime".
+`scripts/render_widget.py` is used only when the runtime can render interactive HTML;
+otherwise the skill falls back to a Markdown report with identical content.
 
 ## Use
 
 Ask for it in plain language at the end of a session:
 
 - "audit this session"
-- "post-session review"
-- "why did none of my skills trigger here"
+- "review this chat"
+- "how much did this session cost"
 - "Session auswerten"
-- "Skill-Audit für diesen Chat"
+- "Chat-Abschluss"
 
 ## Configure
 
@@ -88,14 +99,17 @@ skill body.
 | `privacy.redaction_style` | `placeholder` | Replace findings with `[CLIENT]` etc., or delete them |
 | `privacy.extra_patterns` | `[]` | Your own terms to catch, as regular expressions |
 | `cost.currency` | `USD` | Currency for the cost report |
-| `cost.model_prices` | `{}` | Optional price table; without it, tokens only |
+| `cost.model_prices` / `cost.pricing_file` | `{}` / `null` | Optional price table; without it, tokens only |
+| `cost.jsonl_search_globs` | `[]` | Extra paths to search for the session transcript file |
 | `output.language` | `auto` | `auto`, `en` or `de` |
-| `output.max_suggestions` | `3` | Cap on the suggestions section |
+| `output.max_proposal_cards` | `3` | Cap on independent proposal cards per run |
+| `output.render_as_widget` | `true` | Prefer an interactive widget when the runtime supports one |
 
 ## Privacy
 
 Every output passes a blocking privacy gate before it is shown or forwarded, because briefs
-are written to be handed to someone else.
+are written to be handed to someone else. Cost figures are exempt; they carry no personal
+or client information.
 
 A mechanical pass flags paths, email addresses, identifiers, internal hostnames and
 credential-shaped strings. A semantic pass, which no regular expression can do, removes
@@ -108,7 +122,8 @@ The skill's own text, examples and tests contain no real names, paths or identif
 ## Governance routing (optional)
 
 The skill never writes to a repository. If you run a skill-governance service, it can offer
-to submit a brief there instead of just printing it.
+to submit any proposal card there instead of just printing it - each card independently,
+with its own explicit consent.
 
 Detection matches available connectors, MCP servers and tools against
 `governance.name_patterns` case-insensitively. It is deliberately generic: no product name
@@ -122,12 +137,9 @@ Two things it is careful about:
   this session"*, never *"you do not have one"*. That distinction matters: the second is a
   claim about your setup that a single check cannot support.
 
-Submission always requires an explicit yes for that specific submission, and you see the
-exact redacted text before it leaves the session.
-
 ## Pricing
 
-The skill is free and fully functional standalone: it produces the brief, you route it.
+The skill is free and fully functional standalone: it produces the report, you route it.
 
 Governance submission is the optional paid layer, provided by a compatible service such as
 SkillSignet, which handles validation, review and the pull request. This skill has no
@@ -142,6 +154,8 @@ dependency on any particular vendor, and adding a different service is a config 
 - No schema validation of skill repositories. That is a governance service's job, and
   duplicating it here would produce a second, quietly diverging source of truth.
 - No invented numbers. If the runtime does not expose token counts, it says so.
+- No auditing of more than one session at a time - see the skill's "Out of scope" section
+  for the multi-session and cost-aggregation tools this deliberately leaves to others.
 
 ## Limits
 

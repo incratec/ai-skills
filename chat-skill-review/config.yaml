@@ -1,4 +1,4 @@
-# post-session-advisor configuration
+# chat-skill-review configuration
 #
 # Every value the skill would otherwise hardcode lives here. Edit this file
 # instead of the skill body. Unknown keys are ignored; missing keys fall back
@@ -61,6 +61,15 @@ cost:
   #     output_per_mtok: 0.00
   model_prices: {}
 
+  # Optional path to a JSON price file, same shape as model_prices above.
+  # Takes precedence over model_prices when both are set.
+  pricing_file: null
+
+  # Extra glob patterns to search for the session transcript file, in addition
+  # to the runtime's own default locations. Use this when a runtime logs its
+  # session JSONL somewhere non-standard.
+  jsonl_search_globs: []
+
   # Report explicitly when the runtime does not expose token counts, rather
   # than silently omitting the cost section.
   report_when_unavailable: true
@@ -69,5 +78,10 @@ output:
   # auto = follow the language the user writes in. Or force: en, de.
   language: auto
 
-  # Upper bound for the suggestions section. Zero suggestions is valid output.
-  max_suggestions: 3
+  # Upper bound on independent proposal cards in a single run. Findings beyond
+  # this cap are a sign they should be combined, not a target to fill.
+  max_proposal_cards: 3
+
+  # Prefer an interactive widget when the runtime can render one. Falls back to
+  # the Markdown output template automatically when it cannot.
+  render_as_widget: true
