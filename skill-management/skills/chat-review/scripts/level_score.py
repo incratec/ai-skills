@@ -111,7 +111,7 @@ def score(e, lang="en"):
     found = criteria(e)
     if not found:
         raise InputError("no measurable criterion")
-    levels = e.get("levels") or txt["levels"]
+    levels = txt["levels"] if e.get("levels") is None else e["levels"]
     if not (isinstance(levels, list) and len(levels) == 5
             and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) for y in x) for x in levels)):
         raise InputError("levels: exactly 5 [emoji, name] pairs expected")

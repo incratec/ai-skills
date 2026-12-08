@@ -40,6 +40,8 @@ def _tokens(usage):
 
 
 def _rates(prices, model):
+    if not isinstance(prices, dict):
+        raise InputError("price file: JSON object expected")
     table = prices.get("models")
     if not isinstance(table, dict):
         raise InputError("prices.models missing")
@@ -47,6 +49,8 @@ def _rates(prices, model):
     if key is None:
         raise InputError(f"model not in price file: {model}")
     r = table[key]
+    if not isinstance(r, dict):
+        raise InputError(f"prices.models.{key}: JSON object expected")
     for _, name in KINDS:
         if isinstance(r.get(name), bool) or not isinstance(r.get(name), (int, float)) or r[name] < 0:
             raise InputError(f"prices.models.{key}.{name}: number >= 0 expected")
