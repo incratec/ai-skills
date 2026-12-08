@@ -79,6 +79,9 @@ def criteria(e):
     if not isinstance(e, dict):
         raise InputError("input: JSON object expected")
     out = []
+    for key in ("cost", "actions", "skills"):
+        if e.get(key) is not None and not isinstance(e[key], dict):
+            raise InputError(f"{key}: JSON object expected")
     c = e.get("cost")
     if c is not None and c.get("median") is not None:
         amount, median = _num(c.get("amount"), "cost.amount"), _num(c.get("median"), "cost.median")

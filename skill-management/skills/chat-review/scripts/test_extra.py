@@ -12,6 +12,11 @@ class Extra(unittest.TestCase):
         out = level_score.score({"cost": {"amount": 3.1, "median": None}, "errors": 1})
         self.assertNotIn("cost", [c[0] if isinstance(c, (list, tuple)) else c for c in out["criteria"]])
 
+    def test_non_object_criteria_are_input_errors(self):
+        for key in ("cost", "actions", "skills"):
+            with self.assertRaises(level_score.InputError):
+                level_score.score({key: []})
+
     def test_find_rejects_path_segments(self):
         self.assertIsNone(session_usage.find("../../x", "~/.claude/projects"))
 

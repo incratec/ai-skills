@@ -55,7 +55,7 @@ python3 -I "${CLAUDE_SKILL_DIR}/scripts/render_card.py" <work>/card.json > <work
 Pass the HTML unchanged to the host's widget tool (for example `show_widget`). Write at most one sentence before it. The card is the only question of this skill.
 
 Fallbacks:
-- No widget tool, but a question tool (`AskUserQuestion`): question 1 rating ("5", "4", "3", "2 or lower"), question 2 proposals (multi-select, at most 4), free text through "Other".
+- No widget tool, but a question tool (`AskUserQuestion`): question 1 rating with the options "5", "4", "3", "2" (a 1 is typed as the free answer), question 2 proposals (multi-select, at most 4), free text through "Other".
 - No question tool either (e.g. a plain terminal): findings as a short list, answer format `4, S1 S3, <free text>`.
 
 ## Phase 5 - Evaluate the answer
