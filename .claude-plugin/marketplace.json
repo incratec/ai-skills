@@ -7,13 +7,25 @@
   "description": "Public AI skills and plugins from incratec.",
   "plugins": [
     {
-      "name": "chat-skill-review",
-      "source": "./chat-skill-review",
-      "description": "Audits a finished chat session and turns what happened into reviewable skill improvement proposals, plus an exact session cost report and a self-review with one concrete tip.",
-      "version": "0.1.0",
+      "name": "skill-management",
+      "source": "./skill-management",
+      "description": "Chat review for Claude: closes a session with one card - what went well, what went wrong, coaching, measured cost and up to four skill proposals, sent back in one click.",
       "author": {
         "name": "incratec GmbH"
-      }
+      },
+      "license": "Apache-2.0",
+      "keywords": [
+        "skills",
+        "session-review",
+        "retrospective",
+        "coaching",
+        "cost",
+        "skill-improvement"
+      ],
+      "category": "productivity"
     }
-  ]
+  ],
+  "renames": {
+    "chat-skill-review": "skill-management"
+  }
 }
