@@ -6,7 +6,7 @@ Prints the card's "level" object as JSON.
 
 Input (every criterion optional; a missing or null criterion is skipped, never estimated):
 {
-  "cost": {"amount": 3.1, "median": 4.0},           # session cost vs. median of earlier sessions
+  "cost": {"amount": 3.1, "median": 4.0},           # session cost vs. median of earlier sessions (null: skipped)
   "errors": 1,                                      # corrections caused by missing input from the user
   "potential": 2,                                   # missing coaching levers
   "actions": {"results": 6, "messages": 4},         # finished results per user message
@@ -80,7 +80,7 @@ def criteria(e):
         raise InputError("input: JSON object expected")
     out = []
     c = e.get("cost")
-    if c is not None:
+    if c is not None and c.get("median") is not None:
         amount, median = _num(c.get("amount"), "cost.amount"), _num(c.get("median"), "cost.median")
         if median > 0:
             q = amount / median

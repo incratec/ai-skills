@@ -44,9 +44,9 @@ Collect for `level_score.py`:
 
 | Key | Content |
 |---|---|
-| cost | `{"amount": <session cost>, "median": <median of earlier sessions or null>}` |
-| errors | Number of corrections by the user |
-| potential | Number of skill proposals with maturity propose |
+| cost | `{"amount": <session cost>, "median": <median of cost.amount over stored records, or null>}` |
+| errors | Corrections caused by missing input from the user |
+| potential | Coaching rubric points missed (0 to 6) |
 | actions | `{"results": <delivered results>, "messages": <user messages>}` |
 | skills | `{"used": <skills used>, "own_proposal": <true if the user proposed one>}` |
 

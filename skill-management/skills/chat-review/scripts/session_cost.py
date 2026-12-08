@@ -2,7 +2,7 @@
 """Session cost from measured usage and a user-supplied price file.
 
 Usage:
-  python3 session_cost.py <usage.json> --pricing <prices.json> --model <id> [--model <id> ...]
+  python3 session_cost.py <usage.json> --pricing <prices.json> [--model <id> ...]   # models default to usage["models"]
   python3 session_cost.py <usage.json>            # no price file: tokens and footer only
 
 <usage.json> is the object from the explain-usage skill or from session_usage.py.

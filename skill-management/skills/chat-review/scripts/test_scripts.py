@@ -43,6 +43,9 @@ class RenderCard(unittest.TestCase):
         script = out[out.index("<script>"):]
         self.assertEqual(script.count("</script>"), 1)
 
+    def test_js_strings_cannot_close_script(self):
+        self.assertNotIn("</", render_card._js_str("</script>"))
+
     def test_invalid_inputs_are_reported(self):
         self.assertTrue(render_card.check(card(card_id="BAD ID")))
         self.assertTrue(render_card.check(card(lang="fr")))

@@ -18,6 +18,7 @@ Exit codes: 0 ok, 1 transcript not found or unreadable. Nothing is estimated.
 import glob
 import json
 import os
+import re
 import sys
 
 FIELDS = (("input", "input_tokens"), ("cacheWrite", "cache_creation_input_tokens"),
@@ -25,6 +26,8 @@ FIELDS = (("input", "input_tokens"), ("cacheWrite", "cache_creation_input_tokens
 
 
 def find(session_id, root):
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", session_id or ""):
+        return None
     hits = glob.glob(os.path.join(os.path.expanduser(root), "*", f"{glob.escape(session_id)}.jsonl"))
     return sorted(hits)[0] if hits else None
 

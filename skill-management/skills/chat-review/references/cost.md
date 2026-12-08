@@ -7,17 +7,17 @@ One total per session, measured. Never estimate, never split per action.
 1. Session transcript (Claude Code writes one JSONL file per session):
 
    ```bash
-   python3 -I "${CLAUDE_SKILL_DIR}/scripts/session_usage.py" --find <session-id> --subagents > "$T/usage.json"
+   python3 -I "${CLAUDE_SKILL_DIR}/scripts/session_usage.py" --find "${CLAUDE_SESSION_ID}" --subagents > <work>/usage.json
    ```
 
-   `--find` searches `~/.claude/projects`. A path to the JSONL file works as well.
+   `--find` searches `~/.claude/projects`. A path to the JSONL file works as well. If `${CLAUDE_SESSION_ID}` is not substituted (outside Claude Code), use source 2 or 3.
 2. Usage summary of the host (for example the `explain-usage` skill), saved as JSON in the same shape.
 3. Neither available: footer "cost not measurable", leave `cost` out of the level criteria.
 
 ## Amount
 
 ```bash
-python3 -I "${CLAUDE_SKILL_DIR}/scripts/session_cost.py" "$T/usage.json" [--pricing <price-file>]
+python3 -I "${CLAUDE_SKILL_DIR}/scripts/session_cost.py" <work>/usage.json [--pricing <price-file>]
 ```
 
 - Without `--pricing`: footer with tokens and tool calls only.

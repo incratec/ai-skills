@@ -131,9 +131,9 @@ def check(card):
             seen.add(sid)
         if s.get("kind") not in KINDS:
             out.append(f"skills.{sid}.kind: patch, new or trigger")
-        for f in ("title", "evidence"):
-            if not _text(s.get(f), 160):
-                out.append(f"skills.{sid}.{f}: empty or longer than 160 characters")
+        for f, n in (("title", 60), ("evidence", 120)):
+            if not _text(s.get(f), n):
+                out.append(f"skills.{sid}.{f}: empty or longer than {n} characters")
     footer = card.get("footer")
     if footer is not None and not (isinstance(footer, str) and len(footer) <= 120):
         out.append("footer: text with at most 120 characters")

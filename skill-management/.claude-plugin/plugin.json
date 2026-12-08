@@ -17,5 +17,7 @@
     "coaching",
     "cost",
     "skill-improvement"
-  ]
+  ],
+  "documentationUrl": "https://github.com/incratec/ai-skills/tree/main/skill-management#readme",
+  "supportUrl": "https://github.com/incratec/ai-skills/issues"
 }

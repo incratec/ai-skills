@@ -10,7 +10,6 @@
       "name": "skill-management",
       "source": "./skill-management",
       "description": "Chat review for Claude: closes a session with one card - what went well, what went wrong, coaching, measured cost and up to four skill proposals, sent back in one click.",
-      "version": "1.0.0",
       "author": {
         "name": "incratec GmbH"
       },

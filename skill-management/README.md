@@ -43,10 +43,10 @@ The skill reads the current conversation and, for cost, the local session transc
 ## Tests
 
 ```
-cd skills/chat-review/scripts && python3 -m unittest test_scripts
-claude plugin eval .
+cd skills/chat-review/scripts && python3 -m unittest
+claude plugin eval . --allow-tools "Bash(python3 *)"
 ```
 
 ## License
 
-Apache License 2.0, see [LICENSE](../LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE).

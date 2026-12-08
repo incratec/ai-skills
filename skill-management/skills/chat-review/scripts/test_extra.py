@@ -1,0 +1,20 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import level_score  # noqa: E402
+import session_usage  # noqa: E402
+
+
+class Extra(unittest.TestCase):
+    def test_cost_without_median_is_skipped(self):
+        out = level_score.score({"cost": {"amount": 3.1, "median": None}, "errors": 1})
+        self.assertNotIn("cost", [c[0] if isinstance(c, (list, tuple)) else c for c in out["criteria"]])
+
+    def test_find_rejects_path_segments(self):
+        self.assertIsNone(session_usage.find("../../x", "~/.claude/projects"))
+
+
+if __name__ == "__main__":
+    unittest.main()

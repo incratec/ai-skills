@@ -10,7 +10,7 @@ Without a file the defaults apply: no price file, nothing stored, route `propose
 ```json
 {
   "lang": "en",
-  "accent": "#2563eb",
+  "accent": "#3266ad",
   "cost": {"pricing": "~/.claude/prices.json"},
   "storage": {
     "records": "~/chat-reviews",
@@ -25,7 +25,7 @@ Without a file the defaults apply: no price file, nothing stored, route `propose
 | Key | Default | Meaning |
 |---|---|---|
 | `lang` | language of the user | Card labels, `en` or `de` |
-| `accent` | `#2563eb` | Card accent color, hex |
+| `accent` | `#3266ad` | Card accent color, hex |
 | `cost.pricing` | none | Path to the price file ([cost.md](cost.md)) |
 | `storage.records` | none | Folder for one JSON record per session; none = store nothing |
 | `storage.save_coaching` | `false` | Store the "Better - you" tile and the free text |
