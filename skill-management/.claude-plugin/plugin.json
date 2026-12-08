@@ -1,0 +1,21 @@
+{
+  "name": "skill-management",
+  "displayName": "incratec Skill Management",
+  "version": "1.0.0",
+  "description": "Chat review for Claude: closes a session with one card - what went well, what went wrong, coaching, measured cost and up to four skill proposals, sent back in one click.",
+  "author": {
+    "name": "incratec GmbH",
+    "url": "https://incratec.com"
+  },
+  "homepage": "https://github.com/incratec/ai-skills/tree/main/skill-management",
+  "repository": "https://github.com/incratec/ai-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "skills",
+    "session-review",
+    "retrospective",
+    "coaching",
+    "cost",
+    "skill-improvement"
+  ]
+}

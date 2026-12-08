@@ -3,11 +3,11 @@
 Public Agent Skills and Claude plugins from incratec, built on the open
 [Agent Skills format](https://agentskills.io).
 
-## Available skills
+## Available plugins
 
-| Skill | What it does |
-|---|---|
-| [chat-skill-review](./chat-skill-review) | Audits a finished chat session and turns what happened into reviewable skill improvement proposals, plus an exact session cost report and a self-review. |
+| Plugin | Skills | What it does |
+|---|---|---|
+| [skill-management](./skill-management) | `chat-review` | Closes a session with one card: what went well and wrong, coaching, measured cost and up to four skill proposals. |
 
 ## Install
 
@@ -15,13 +15,15 @@ Public Agent Skills and Claude plugins from incratec, built on the open
 
 ```
 /plugin marketplace add incratec/ai-skills
-/plugin install chat-skill-review@incratec
+/plugin install skill-management@incratec
 ```
 
 **As a plain Agent Skill, on any compatible runtime:**
 
-Copy the relevant skill folder (for example `chat-skill-review/`) into wherever your
-agent looks for skills. See the skill's own `README.md` for exact paths.
+Copy the skill folder (for example `skill-management/skills/chat-review/`) into the folder
+where your agent loads skills. See the plugin's `README.md` for details.
+
+The former plugin `chat-skill-review` is replaced by `skill-management`.
 
 ## License
 
