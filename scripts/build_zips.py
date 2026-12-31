@@ -7,6 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {"__pycache__", ".DS_Store"}
+# Needs a Claude Code transcript and Claude tools, so it gets no ZIP for the other platforms.
+CLAUDE_ONLY = {"chat-review"}
 STAMP = (2026, 1, 1, 0, 0, 0)
 
 
@@ -62,7 +64,8 @@ def main(out=ROOT / "dist"):
         return 1
     for s in skills:
         write(out / f"{s.name}-claude.zip", s, s.name + "/")
-        write(out / f"{s.name}-copilot-chatgpt-gemini.zip", s, "")
+        if s.name not in CLAUDE_ONLY:
+            write(out / f"{s.name}-copilot-chatgpt-gemini.zip", s, "")
         print(s.name)
     return 0
 
