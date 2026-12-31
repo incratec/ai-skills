@@ -8,8 +8,8 @@ Public Agent Skills and Claude plugins from incratec, built on the open
 | Plugin | Skills | What it does |
 |---|---|---|
 | [skill-management](./skill-management) | `chat-review` | Closes a session with one card: what went well and wrong, coaching, measured cost and up to four skill proposals. |
-| [ki-auftraege](./ki-auftraege) | `verstaendnis-check`, `zehn-ideen-runde`, `prompt-bau`, `antwort-pruefung` | German. Clarifies a task before work starts, collects options, writes prompts and checks answers. |
-| [projektarbeit](./projektarbeit) | `protokoll-aus-transkript`, `projektrisiken-vorab` | German. Meeting minutes from a transcript and a pre-mortem for projects. |
+| [ai-tasks](./ai-tasks) | `understanding-check`, `ten-ideas`, `prompt-builder`, `answer-check` | Clarifies a task before work starts, collects options, writes prompts and checks answers. |
+| [project-work](./project-work) | `minutes-from-transcript`, `project-premortem` | Meeting minutes from a transcript and a pre-mortem for projects. |
 
 ## Install
 
@@ -18,8 +18,8 @@ Public Agent Skills and Claude plugins from incratec, built on the open
 ```
 /plugin marketplace add incratec/ai-skills
 /plugin install skill-management@incratec
-/plugin install ki-auftraege@incratec
-/plugin install projektarbeit@incratec
+/plugin install ai-tasks@incratec
+/plugin install project-work@incratec
 ```
 
 **As a plain Agent Skill, on any compatible runtime:**

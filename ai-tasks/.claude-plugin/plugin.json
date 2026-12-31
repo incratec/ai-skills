@@ -1,0 +1,21 @@
+{
+  "name": "ai-tasks",
+  "displayName": "incratec AI Tasks",
+  "version": "1.0.0",
+  "description": "Four Agent Skills for better tasks: clarify a task, collect approaches, build a prompt, check an answer. Answers in the language of the user.",
+  "author": {
+    "name": "incratec GmbH",
+    "url": "https://incratec.com"
+  },
+  "homepage": "https://github.com/incratec/ai-skills/tree/main/ai-tasks",
+  "repository": "https://github.com/incratec/ai-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "prompting",
+    "fact-check",
+    "productivity"
+  ],
+  "documentationUrl": "https://github.com/incratec/ai-skills/tree/main/ai-tasks#readme",
+  "supportUrl": "https://github.com/incratec/ai-skills/issues"
+}

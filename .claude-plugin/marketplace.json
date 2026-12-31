@@ -25,16 +25,15 @@
       "category": "productivity"
     },
     {
-      "name": "ki-auftraege",
-      "source": "./ki-auftraege",
-      "description": "Vier deutsche Agent Skills für bessere Aufträge an die KI: Auftrag klären, Lösungswege sammeln, Prompt bauen, Antwort prüfen.",
+      "name": "ai-tasks",
+      "source": "./ai-tasks",
+      "description": "Four Agent Skills for better tasks: clarify a task, collect approaches, build a prompt, check an answer. Answers in the language of the user.",
       "author": {
         "name": "incratec GmbH"
       },
       "license": "Apache-2.0",
       "keywords": [
         "agent-skills",
-        "deutsch",
         "prompting",
         "fact-check",
         "productivity"
@@ -42,16 +41,15 @@
       "category": "productivity"
     },
     {
-      "name": "projektarbeit",
-      "source": "./projektarbeit",
-      "description": "Zwei deutsche Agent Skills für Projekte: Protokoll aus Transkript und Projektrisiken vorab (Pre-Mortem).",
+      "name": "project-work",
+      "source": "./project-work",
+      "description": "Two Agent Skills for projects: minutes from a transcript and a project pre-mortem. Answers in the language of the user.",
       "author": {
         "name": "incratec GmbH"
       },
       "license": "Apache-2.0",
       "keywords": [
         "agent-skills",
-        "deutsch",
         "project-management",
         "meeting-minutes",
         "pre-mortem"
