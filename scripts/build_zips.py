@@ -51,15 +51,15 @@ def write(target, skill, prefix):
 def main(out=ROOT / "dist"):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    for pattern in ("*-claude.zip", "*-copilot-chatgpt-gemini.zip"):
+        for old in out.glob(pattern):
+            old.unlink()
     skills = sorted(p.parent for p in ROOT.glob("*/skills/*/SKILL.md"))
     bad = {s.name: check(s) for s in skills if check(s)}
     if bad or not skills:
         for name, problems in bad.items():
             print(f"{name}: {', '.join(problems)}", file=sys.stderr)
         return 1
-    for pattern in ("*-claude.zip", "*-copilot-chatgpt-gemini.zip"):
-        for old in out.glob(pattern):
-            old.unlink()
     for s in skills:
         write(out / f"{s.name}-claude.zip", s, s.name + "/")
         write(out / f"{s.name}-copilot-chatgpt-gemini.zip", s, "")
