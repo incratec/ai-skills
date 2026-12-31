@@ -25,6 +25,8 @@ def check(skill):
         problems.append("name is not a valid slug")
     if not desc or not 1 <= len(desc[1].strip().strip('"')) <= 1024:
         problems.append("description missing or longer than 1024 characters")
+    if not any((d / "LICENSE").is_file() for d in (skill, skill.parents[1])):
+        problems.append("no LICENSE in the skill or its plugin")
     return problems
 
 
@@ -34,9 +36,13 @@ def files(skill):
 
 
 def write(target, skill, prefix):
+    """Write the skill files plus the plugin's LICENSE, which must accompany every copy."""
+    entries = [(p, p.relative_to(skill).as_posix()) for p in files(skill)]
+    if not (skill / "LICENSE").exists():
+        entries.append((skill.parents[1] / "LICENSE", "LICENSE"))
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in files(skill):
-            info = zipfile.ZipInfo(prefix + p.relative_to(skill).as_posix(), STAMP)
+        for p, name in entries:
+            info = zipfile.ZipInfo(prefix + name, STAMP)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, p.read_bytes())
