@@ -8,6 +8,8 @@ Public Agent Skills and Claude plugins from incratec, built on the open
 | Plugin | Skills | What it does |
 |---|---|---|
 | [skill-management](./skill-management) | `chat-review` | Closes a session with one card: what went well and wrong, coaching, measured cost and up to four skill proposals. |
+| [ki-auftraege](./ki-auftraege) | `verstaendnis-check`, `zehn-ideen-runde`, `prompt-bau`, `antwort-pruefung` | German. Clarifies a task before work starts, collects options, writes prompts and checks answers. |
+| [projektarbeit](./projektarbeit) | `protokoll-aus-transkript`, `projektrisiken-vorab` | German. Meeting minutes from a transcript and a pre-mortem for projects. |
 
 ## Install
 
@@ -16,12 +18,26 @@ Public Agent Skills and Claude plugins from incratec, built on the open
 ```
 /plugin marketplace add incratec/ai-skills
 /plugin install skill-management@incratec
+/plugin install ki-auftraege@incratec
+/plugin install projektarbeit@incratec
 ```
 
 **As a plain Agent Skill, on any compatible runtime:**
 
 Copy the skill folder (for example `skill-management/skills/chat-review/`) into the folder
 where your agent loads skills. See the plugin's `README.md` for details.
+
+**As a ZIP for Claude, Microsoft 365 Copilot or ChatGPT:**
+
+```
+python3 scripts/build_zips.py
+```
+
+The script writes two files per skill to `dist/`: `<skill>-claude.zip` holds the skill folder,
+`<skill>-copilot-chatgpt.zip` holds `SKILL.md` at the top level. Each platform needs its own
+layout: [Claude](https://support.claude.com/en/articles/12512180),
+[Microsoft 365 Copilot](https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot),
+[ChatGPT](https://help.openai.com/en/articles/20001066-skills).
 
 The former plugin `chat-skill-review` is replaced by `skill-management`.
 

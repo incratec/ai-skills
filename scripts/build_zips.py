@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Build upload ZIPs for every skill: one with the skill folder (Claude), one flat (Copilot, ChatGPT)."""
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP = {"__pycache__", ".DS_Store"}
+STAMP = (2026, 1, 1, 0, 0, 0)
+
+
+def check(skill):
+    """Return the problems that would make an upload fail."""
+    text = (skill / "SKILL.md").read_text(encoding="utf-8")
+    head = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not head:
+        return ["no frontmatter"]
+    name = re.search(r"^name:\s*\"?([^\"\n]+?)\"?\s*$", head[1], re.M)
+    desc = re.search(r"^description:\s*(.+)$", head[1], re.M)
+    problems = []
+    if not name or name[1] != skill.name:
+        problems.append("name differs from the folder name")
+    elif len(name[1]) > 64 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name[1]):
+        problems.append("name is not a valid slug")
+    if not desc or not 1 <= len(desc[1].strip().strip('"')) <= 1024:
+        problems.append("description missing or longer than 1024 characters")
+    return problems
+
+
+def files(skill):
+    return [p for p in sorted(skill.rglob("*"))
+            if p.is_file() and not SKIP & set(p.parts) and p.suffix != ".pyc" and not p.name.startswith("test_")]
+
+
+def write(target, skill, prefix):
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in files(skill):
+            info = zipfile.ZipInfo(prefix + p.relative_to(skill).as_posix(), STAMP)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, p.read_bytes())
+
+
+def main(out=ROOT / "dist"):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    skills = sorted(p.parent for p in ROOT.glob("*/skills/*/SKILL.md"))
+    bad = {s.name: check(s) for s in skills if check(s)}
+    if bad or not skills:
+        for name, problems in bad.items():
+            print(f"{name}: {', '.join(problems)}", file=sys.stderr)
+        return 1
+    for s in skills:
+        write(out / f"{s.name}-claude.zip", s, s.name + "/")
+        write(out / f"{s.name}-copilot-chatgpt.zip", s, "")
+        print(s.name)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:2]))
