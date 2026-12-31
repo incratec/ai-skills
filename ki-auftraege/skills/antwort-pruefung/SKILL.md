@@ -12,7 +12,7 @@ KI-Antworten können überzeugend klingen und trotzdem falsch sein. Der Skill pr
 
 1. Bestimme den Gegenstand: deine letzte Antwort oder den Text, den die Person mitgibt.
 2. Zerlege ihn in prüfbare Aussagen: Zahlen, Daten, Namen, Zitate, Ursachen, Empfehlungen.
-3. Prüfe jede Aussage gegen die vorhandenen Dateien, gegen verlinkte Quellen oder mit der Websuche, wenn sie verfügbar ist. Rechne Summen und Prozentwerte nach.
+3. Prüfe jede Aussage gegen die vorhandenen Dateien. Für öffentliche Fakten nutze verlinkte Quellen oder die Websuche, wenn sie verfügbar ist. Die Suchanfrage enthält nur den öffentlichen Fakt, nie Personendaten, Namen von Kunden oder interne Angaben. Ist der Text vertraulich, frage vor der ersten Suche um Erlaubnis. Rechne Summen und Prozentwerte nach.
 4. Ordne jede Aussage ein:
    - **belegt:** Quelle mit Fundstelle vorhanden
    - **falsch:** Quelle widerspricht

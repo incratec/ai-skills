@@ -22,7 +22,7 @@ Als ZIP für Claude, Microsoft 365 Copilot oder ChatGPT: `python3 scripts/build_
 
 ## Vertrauliche Daten
 
-Die Skills senden nichts an andere Dienste. Der Inhalt eines Chats geht an den Anbieter der gewählten KI. Vor dem Einsatz mit Personendaten oder vertraulichen Unterlagen gelten die Regeln der eigenen Organisation.
+Die Skills haben keinen eigenen Zugriff auf andere Dienste. `antwort-pruefung` nutzt die Websuche der KI, wenn sie eingeschaltet ist. Die Suchanfrage enthält nur öffentliche Fakten, bei vertraulichen Texten fragt der Skill vorher. Der Inhalt eines Chats geht an den Anbieter der gewählten KI. Vor dem Einsatz mit Personendaten oder vertraulichen Unterlagen gelten die Regeln der eigenen Organisation.
 
 ## Lizenz
 
