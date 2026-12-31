@@ -16,7 +16,7 @@ Claude Code, Claude Desktop und Cowork:
 /plugin install projektarbeit@incratec
 ```
 
-Als ZIP für Claude, Microsoft 365 Copilot oder ChatGPT: `python3 scripts/build_zips.py` im Hauptordner ausführen, siehe [README](../README.md).
+Als ZIP für Claude, Microsoft 365 Copilot, ChatGPT oder Gemini: `python3 scripts/build_zips.py` im Hauptordner ausführen, siehe [README](../README.md).
 
 ## Vertrauliche Daten
 

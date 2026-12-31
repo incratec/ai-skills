@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build upload ZIPs for every skill: one with the skill folder (Claude), one flat (Copilot, ChatGPT)."""
+"""Build upload ZIPs for every skill: one with the skill folder (Claude), one flat (Copilot, ChatGPT, Gemini)."""
 import re
 import sys
 import zipfile
@@ -51,12 +51,12 @@ def main(out=ROOT / "dist"):
         for name, problems in bad.items():
             print(f"{name}: {', '.join(problems)}", file=sys.stderr)
         return 1
-    for pattern in ("*-claude.zip", "*-copilot-chatgpt.zip"):
+    for pattern in ("*-claude.zip", "*-copilot-chatgpt-gemini.zip"):
         for old in out.glob(pattern):
             old.unlink()
     for s in skills:
         write(out / f"{s.name}-claude.zip", s, s.name + "/")
-        write(out / f"{s.name}-copilot-chatgpt.zip", s, "")
+        write(out / f"{s.name}-copilot-chatgpt-gemini.zip", s, "")
         print(s.name)
     return 0
 
