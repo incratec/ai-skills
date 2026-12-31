@@ -20,7 +20,7 @@ Der Skill schreibt ein Sitzungsprotokoll, das sich am Transkript prüfen lässt.
 3. Erfasse Beschlüsse mit Inhalt, Entscheider und Geltung.
 4. Erfasse Aufgaben mit Wer, Was und Bis wann.
 5. Schreibe «BITTE ERGÄNZEN», wo Entscheider, Zuständigkeit oder Termin fehlen. Rate nicht.
-6. Löse relative Termine wie «bis Freitag» in ein Datum auf, wenn das Sitzungsdatum bekannt ist. Kennzeichne sie mit «(abgeleitet)».
+6. Löse relative Termine wie «bis Freitag» in ein Datum auf, wenn das Sitzungsdatum bekannt ist. Kennzeichne sie mit «(abgeleitet)», auch wenn nur das Jahr ergänzt ist. Sind zwei Daten möglich, zum Beispiel bei «nächsten Freitag», nenne beide und führe den Punkt unter «Annahmen und fehlende Angaben».
 7. Prüfe das Protokoll mit der Selbstkontrolle und gib es erst danach aus.
 
 ## Ausgabe
@@ -68,4 +68,5 @@ Die Fundstelle ist die Zeitmarke. Fehlen Zeitmarken, nenne die Zeile oder zitier
 - Nennt jeder Beschluss einen Entscheider oder «BITTE ERGÄNZEN»?
 - Nennt jede Aufgabe Wer und Bis wann oder «BITTE ERGÄNZEN»?
 - Steht keine Meinung unter den Beschlüssen?
+- Nennt jeder offene Entscheid, wer bis wann entscheidet, oder «BITTE ERGÄNZEN»?
 - Hat jeder Eintrag eine Fundstelle?
