@@ -10,7 +10,7 @@ Teilnehmende: Anna Keller (AK), Beat Frei (BF), Carla Meier (CM). Abwesend: Domi
 [00:04:32] BF: Ich finde, wir sollten die Suche ganz weglassen. Die braucht niemand.
 [00:06:05] CM: Das sehe ich anders. Aber gut.
 [00:08:47] AK: Ich entscheide: Die Suche bleibt drin, und zwar ab dem Go-live am 1. März.
-[00:12:20] BF: Ich übernehme die Anleitung und schicke sie bis nächsten Freitag.
+[00:12:20] BF: Ich übernehme die Anleitung und schicke sie bis Freitag nächster Woche.
 [00:15:02] CM: Jemand müsste noch die Berechtigungen prüfen.
 [00:15:20] AK: Das nehmen wir auf.
 [00:18:40] AK: Im Dezember hatten wir ja beschlossen, dass das Budget bei 40'000 Franken bleibt.
