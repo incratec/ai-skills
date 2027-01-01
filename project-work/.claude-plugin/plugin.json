@@ -1,0 +1,21 @@
+{
+  "name": "project-work",
+  "displayName": "incratec Project Work",
+  "version": "1.0.0",
+  "description": "Two Agent Skills for projects: minutes from a transcript and a project pre-mortem. Answers in the language of the user.",
+  "author": {
+    "name": "incratec GmbH",
+    "url": "https://incratec.com"
+  },
+  "homepage": "https://github.com/incratec/ai-skills/tree/main/project-work",
+  "repository": "https://github.com/incratec/ai-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "project-management",
+    "meeting-minutes",
+    "pre-mortem"
+  ],
+  "documentationUrl": "https://github.com/incratec/ai-skills/tree/main/project-work#readme",
+  "supportUrl": "https://github.com/incratec/ai-skills/issues"
+}
