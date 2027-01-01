@@ -24,7 +24,7 @@ As a ZIP for Claude, Microsoft 365 Copilot, ChatGPT or Gemini: run `python3 scri
 
 ## Confidential data
 
-The skills have no access of their own to other services. `answer-check` uses the web search of the AI if it is switched on. The search query contains public facts only, and the skill asks first if the text is confidential. The content of a chat goes to the provider of the AI you use. Follow the rules of your organisation before you use personal data or confidential documents.
+The skills have no access of their own to other services. `answer-check` uses web search and public pages if the AI offers them. Queries and addresses contain public facts only. If the text is or could be confidential, the skill shows them and waits for approval. The content of a chat goes to the provider of the AI you use. Follow the rules of your organisation before you use personal data or confidential documents.
 
 ## License
 

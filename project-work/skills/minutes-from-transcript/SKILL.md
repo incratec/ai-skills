@@ -18,7 +18,7 @@ Writes meeting minutes that can be checked against the transcript. An opinion is
 1. Read the whole transcript. Record date, time, place, participants and absentees as far as they are stated.
 2. Classify every contribution with content according to `references/classification.md`.
 3. Record decisions with content, decision maker and validity.
-4. Record tasks with owner, task and due date. An activity is a task when a person accepts it or the meeting agrees to record it. A mere suggestion is an opinion.
+4. Record tasks with owner, task and due date. An activity is a task when a person accepts it, is explicitly assigned it, or the meeting agrees to record it. A mere suggestion is an opinion.
 5. Write "TO BE COMPLETED" where the decision maker, owner or date is missing. Do not guess. A "we" without a named person or body does not name a decision maker.
 6. Turn relative dates such as "by Friday" into a date if the meeting date is known. Mark them with "(derived)", even if only the year was added. This applies to every section, also to dates in the past. If two dates are possible, for example for "next Friday", give both in the table, mark them as derived and list the point under "Assumptions and missing information".
 7. Check the minutes with the self-check and only then deliver them.

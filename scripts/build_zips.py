@@ -69,12 +69,14 @@ def main(out=ROOT / "dist"):
                 write(tmp / f"{s.name}-copilot-chatgpt-gemini.zip", s, "")
             print(s.name)
         new = {p.name for p in tmp.iterdir()}
+        for name in new:
+            (tmp / name).replace(out / name)
+    # Only the default folder belongs to this script: remove ZIPs of renamed or deleted skills there.
+    if out.resolve() == ROOT / "dist":
         for pattern in ("*-claude.zip", "*-copilot-chatgpt-gemini.zip"):
             for old in out.glob(pattern):
                 if old.name not in new:
                     old.unlink()
-        for p in list(tmp.iterdir()):
-            p.replace(out / p.name)
     return 0
 
 

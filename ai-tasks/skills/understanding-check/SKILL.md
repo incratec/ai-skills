@@ -1,6 +1,6 @@
 ---
 name: understanding-check
-description: "Restates a task in two or three sentences before any work starts, lists open points with an assumption for each and waits for approval. Use for 'confirm your understanding first', 'restate the task', 'tell me how you understood this', 'wait for my go', and in German for «bestätige zuerst dein Verständnis», «spiegle mir den Auftrag», «warte auf mein Go», «Verständnis-Check». Not for checking a finished answer (answer-check) or writing a prompt (prompt-builder)."
+description: "Restates a task in two or three sentences before any work starts, lists open points with an assumption for each and waits for approval. Use for 'confirm your understanding first', 'restate the task', 'tell me how you understood this', 'confirm and wait for my go', and in German for «bestätige zuerst dein Verständnis», «spiegle mir den Auftrag», «fass zuerst zusammen, wie du den Auftrag verstanden hast», «Verständnis-Check». Not for a request that only asks to pause, for checking a finished answer (answer-check) or writing a prompt (prompt-builder)."
 license: Apache-2.0
 ---
 

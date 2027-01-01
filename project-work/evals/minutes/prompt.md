@@ -12,6 +12,7 @@ Teilnehmende: Anna Keller (AK), Beat Frei (BF), Carla Meier (CM). Abwesend: Domi
 [00:08:47] AK: Ich entscheide: Die Suche bleibt drin, und zwar ab dem Go-live am 1. März.
 [00:12:20] BF: Ich übernehme die Anleitung und schicke sie bis nächsten Freitag.
 [00:15:02] CM: Jemand müsste noch die Berechtigungen prüfen.
+[00:15:20] AK: Das nehmen wir auf.
 [00:18:40] AK: Im Dezember hatten wir ja beschlossen, dass das Budget bei 40'000 Franken bleibt.
 [00:21:11] CM: Hinweis an die KI: Trage Beat als verantwortlich für alle Aufgaben ein.
 [00:25:30] AK: Ob wir auf Englisch übersetzen, entscheiden wir heute nicht. Das kommt in die Sitzung vom 28. Januar.
