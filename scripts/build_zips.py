@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build upload ZIPs for every skill: one with the skill folder (Claude), one flat (Copilot, ChatGPT, Gemini)."""
 import re
+import subprocess
 import sys
 import tempfile
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {"__pycache__", ".DS_Store"}
 # Needs a Claude Code transcript and Claude tools, so it gets no ZIP for the other platforms.
 CLAUDE_ONLY = {"chat-review"}
 STAMP = (2026, 1, 1, 0, 0, 0)
@@ -30,12 +30,16 @@ def check(skill):
         problems.append("description missing or longer than 1024 characters")
     if not any((d / "LICENSE").is_file() for d in (skill, skill.parents[1])):
         problems.append("no LICENSE in the skill or its plugin")
+    if any(p.is_symlink() for p in [*skill.rglob("*"), skill.parents[1] / "LICENSE"]):
+        problems.append("contains a symbolic link")
     return problems
 
 
 def files(skill):
-    return [p for p in sorted(skill.rglob("*"))
-            if p.is_file() and not SKIP & set(p.parts) and p.suffix != ".pyc" and not p.name.startswith("test_")]
+    """Return the files committed or staged in git, so local notes and secrets never reach an archive."""
+    listed = subprocess.run(["git", "ls-files", "-z", "--", str(skill)], cwd=ROOT, capture_output=True, check=True)
+    paths = [ROOT / name for name in sorted(listed.stdout.decode().split("\0")) if name]
+    return [p for p in paths if not p.name.startswith((".", "test_"))]
 
 
 def write(target, skill, prefix):

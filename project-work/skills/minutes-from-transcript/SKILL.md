@@ -53,7 +53,7 @@ Absent: ...
 Approval: open
 ```
 
-Leave out empty sections, except "Decisions" and "Tasks". Write "none" there.
+Use exactly these sections, tables and columns. Every entry has a reference, and a missing owner or date gets the marker, not a word such as "open". Leave out empty sections, except "Decisions" and "Tasks". Write "none" there.
 
 The reference is the timestamp. Without timestamps, give the line or quote the first words of the contribution.
 

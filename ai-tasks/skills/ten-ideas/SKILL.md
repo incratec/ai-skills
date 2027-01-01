@@ -15,7 +15,7 @@ Shows several approaches before one is carried out. The person decides, the AI e
 3. Rank them by expected effect on the goal.
 4. For each approach, state what is done, why it works, the effort (small, medium, large) and the drawback.
 5. Recommend one approach and give the reason in one sentence.
-6. Wait for the choice. Carry it out only after that.
+6. Wait for the choice. If the original request asks for a result, carry out the chosen approach. If it asks only for ideas, confirm the choice in one sentence and start only when the person asks for it.
 
 ## Output
 
@@ -27,7 +27,7 @@ Shows several approaches before one is carried out. The person decides, the AI e
 
 **Recommendation:** No. [x], because [reason].
 
-Which approach should I carry out? Combinations are possible.
+Which approach do you choose? Combinations are possible.
 ```
 
 ## Rules
