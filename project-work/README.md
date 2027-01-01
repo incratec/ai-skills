@@ -7,11 +7,11 @@ Two Agent Skills for project managers. They consist of instructions only.
 | `minutes-from-transcript` | Separates decisions, tasks, information and opinions. | "Write the minutes from this transcript." |
 | `project-premortem` | Plays through how a project could fail. | "What could go wrong in this project?" |
 
-The instructions are in English. Each skill answers in the language of the person or the transcript and also reacts to German requests.
+The instructions are in English. Each skill answers in the language of the request and also reacts to German requests.
 
 ## Install
 
-Claude Code, Claude Desktop and Cowork:
+Claude Code:
 
 ```
 /plugin marketplace add incratec/ai-skills

@@ -1,6 +1,6 @@
 ---
 name: project-premortem
-description: "Plays through how a project could fail before it starts (pre-mortem) and gives five specific scenarios with early sign and countermeasure. Use for 'what could go wrong', 'pre-mortem for', 'risks for this project', 'challenge my plan', and in German for «was könnte schiefgehen», «Pre-Mortem für», «Risiken für dieses Projekt», «prüf meinen Plan kritisch». Not for updating an existing risk list and not a replacement for a security, legal or financial review."
+description: "Plays through how a project could fail before it starts (pre-mortem) and gives five specific scenarios with early sign and countermeasure. Use when a project or a planned change is described, for 'what could go wrong in this project', 'run a pre-mortem', 'why could this project fail', 'challenge my project plan', and in German for «was könnte bei diesem Projekt schiefgehen», «mach ein Pre-Mortem», «woran könnte das Projekt scheitern», «prüf meinen Projektplan kritisch». Not for checking facts or numbers (answer-check), not for updating an existing risk list and not a replacement for a security, legal or financial review."
 license: Apache-2.0
 ---
 

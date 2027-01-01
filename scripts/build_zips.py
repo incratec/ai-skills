@@ -2,6 +2,7 @@
 """Build upload ZIPs for every skill: one with the skill folder (Claude), one flat (Copilot, ChatGPT, Gemini)."""
 import re
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -53,20 +54,27 @@ def write(target, skill, prefix):
 def main(out=ROOT / "dist"):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    for pattern in ("*-claude.zip", "*-copilot-chatgpt-gemini.zip"):
-        for old in out.glob(pattern):
-            old.unlink()
     skills = sorted(p.parent for p in ROOT.glob("*/skills/*/SKILL.md"))
     bad = {s.name: check(s) for s in skills if check(s)}
     if bad or not skills:
         for name, problems in bad.items():
             print(f"{name}: {', '.join(problems)}", file=sys.stderr)
         return 1
-    for s in skills:
-        write(out / f"{s.name}-claude.zip", s, s.name + "/")
-        if s.name not in CLAUDE_ONLY:
-            write(out / f"{s.name}-copilot-chatgpt-gemini.zip", s, "")
-        print(s.name)
+    # Build everything first. A failed run leaves the last good archives untouched.
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        tmp = Path(tmp)
+        for s in skills:
+            write(tmp / f"{s.name}-claude.zip", s, s.name + "/")
+            if s.name not in CLAUDE_ONLY:
+                write(tmp / f"{s.name}-copilot-chatgpt-gemini.zip", s, "")
+            print(s.name)
+        new = {p.name for p in tmp.iterdir()}
+        for pattern in ("*-claude.zip", "*-copilot-chatgpt-gemini.zip"):
+            for old in out.glob(pattern):
+                if old.name not in new:
+                    old.unlink()
+        for p in list(tmp.iterdir()):
+            p.replace(out / p.name)
     return 0
 
 

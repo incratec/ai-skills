@@ -9,11 +9,11 @@ Four Agent Skills for better tasks. They consist of instructions only and need n
 | `prompt-builder` | Writes a reusable prompt. | "Build me a prompt for the weekly report." |
 | `answer-check` | Checks statements and shows what is not supported. | "Check your answer." |
 
-The instructions are in English. Each skill answers in the language of the person or the transcript and also reacts to German requests.
+The instructions are in English. Each skill answers in the language of the request and also reacts to German requests.
 
 ## Install
 
-Claude Code, Claude Desktop and Cowork:
+Claude Code:
 
 ```
 /plugin marketplace add incratec/ai-skills
