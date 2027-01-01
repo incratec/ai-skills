@@ -16,7 +16,8 @@ Turns the question around: the project has failed. What happened? This view make
 4. Estimate likelihood and damage as high, medium or low and give the reason in one sentence.
 5. Rank the scenarios by likelihood and damage.
 6. For each scenario, give an early sign and a countermeasure that is possible now.
-7. Finish with one question about a point the plan does not cover.
+7. Name the three most urgent countermeasures as steps for this week.
+8. Finish with one question about a point the plan does not cover.
 
 ## Output
 

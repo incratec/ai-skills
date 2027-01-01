@@ -35,11 +35,14 @@ def check(skill):
     return problems
 
 
+def snapshot(target):
+    """Export the git index. Only committed or staged content can reach an archive."""
+    subprocess.run(["git", "checkout-index", "--all", f"--prefix={target}/"], cwd=ROOT, check=True)
+    return Path(target)
+
+
 def files(skill):
-    """Return the files committed or staged in git, so local notes and secrets never reach an archive."""
-    listed = subprocess.run(["git", "ls-files", "-z", "--", str(skill)], cwd=ROOT, capture_output=True, check=True)
-    paths = [ROOT / name for name in sorted(listed.stdout.decode().split("\0")) if name]
-    return [p for p in paths if not p.name.startswith((".", "test_"))]
+    return [p for p in sorted(skill.rglob("*")) if p.is_file() and not p.name.startswith((".", "test_"))]
 
 
 def write(target, skill, prefix):
@@ -58,7 +61,12 @@ def write(target, skill, prefix):
 def main(out=ROOT / "dist"):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    skills = sorted(p.parent for p in ROOT.glob("*/skills/*/SKILL.md"))
+    with tempfile.TemporaryDirectory() as source:
+        return build(snapshot(source), out)
+
+
+def build(source, out):
+    skills = sorted(p.parent for p in source.glob("*/skills/*/SKILL.md"))
     bad = {s.name: check(s) for s in skills if check(s)}
     if bad or not skills:
         for name, problems in bad.items():
