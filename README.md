@@ -38,7 +38,7 @@ python3 scripts/build_zips.py
 The script writes two files per skill to `dist/`: `<skill>-claude.zip` holds the skill folder,
 `<skill>-copilot-chatgpt-gemini.zip` holds `SKILL.md` at the top level. Both contain the license. `chat-review` is built for Claude only. The second
 file of `understanding-check` and `minutes-from-transcript` was uploaded and run in Microsoft 365 Copilot, ChatGPT
-and Gemini on 1 January 2027. Name the skill in the
+and Gemini on 1 January 2027, with builds made before the last wording changes. Name the skill in the
 request ("Use the skill ten-ideas: ..."), since ChatGPT and Gemini do not always select it on their own. Instructions per platform: [Claude](https://support.claude.com/en/articles/12512180),
 [Microsoft 365 Copilot](https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot),
 [ChatGPT](https://help.openai.com/en/articles/20001066-skills), [Gemini](https://support.google.com/gemini/answer/17094296).
